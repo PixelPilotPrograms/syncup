@@ -1,0 +1,620 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SyncUp — Local-first multiplayer music &amp; DJ platform</title>
+    <meta
+      name="description"
+      content="SyncUp turns one computer into a shared listening room. Host on your own Wi-Fi, share a code or QR, and let friends queue songs, vote, chat and mix real DJ effects. No cloud, no external services."
+    />
+    <meta name="theme-color" content="#09090F" />
+    <link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg" />
+    <link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter-latin.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="assets/fonts/space-grotesk-latin.woff2" crossorigin />
+    <link rel="stylesheet" href="styles.css" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="SyncUp — Local-first multiplayer music &amp; DJ platform" />
+    <meta
+      property="og:description"
+      content="One host computer, everyone's queue. A private listening room and DJ studio that runs on your own Wi-Fi with no cloud services."
+    />
+    <meta property="og:url" content="https://pixelpilotprograms.github.io/syncup/" />
+    <meta property="og:image" content="https://pixelpilotprograms.github.io/syncup/assets/screens/home.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      // Set the saved theme before first paint so the page does not flash.
+      try {
+        var saved = localStorage.getItem('syncup-site-theme');
+        if (saved === 'light' || saved === 'dark') document.documentElement.setAttribute('data-theme', saved);
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header" id="site-header">
+      <div class="container nav">
+        <a class="brand" href="#top" aria-label="SyncUp, back to top">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="32" height="32">
+              <defs>
+                <linearGradient id="brand-g" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#C084FC" />
+                  <stop offset="0.5" stop-color="#8B5CF6" />
+                  <stop offset="1" stop-color="#3B82F6" />
+                </linearGradient>
+              </defs>
+              <rect width="64" height="64" rx="18" fill="#12121C" />
+              <rect x="6" y="6" width="52" height="52" rx="15" fill="url(#brand-g)" opacity="0.25" />
+              <g fill="url(#brand-g)">
+                <rect x="15" y="25" width="5" height="14" rx="2.5" />
+                <rect x="24" y="16" width="5" height="32" rx="2.5" />
+                <rect x="33" y="21" width="5" height="22" rx="2.5" />
+                <rect x="42" y="13" width="5" height="38" rx="2.5" />
+              </g>
+            </svg>
+          </span>
+          <span class="brand-name">Sync<span class="brand-accent">Up</span></span>
+        </a>
+
+        <nav class="nav-links" id="site-nav" aria-label="Main">
+          <a href="#how">How it works</a>
+          <a href="#features">Features</a>
+          <a href="#screens">Screenshots</a>
+          <a href="#quick-start">Quick start</a>
+          <a href="#notes">Honest limits</a>
+          <a class="nav-gh" href="https://github.com/PixelPilotPrograms/syncup" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
+            </svg>
+            GitHub
+          </a>
+        </nav>
+
+        <div class="nav-actions">
+          <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch to light theme" title="Switch theme">
+            <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+          </button>
+          <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+            <svg class="icon-menu" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+            <svg class="icon-close" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M6 6l12 12M18 6 6 18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <span id="top"></span>
+
+      <!-- Hero -->
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="pill">
+              <span class="pill-dot" aria-hidden="true"></span>
+              Local-first · v1.0.0 · MIT
+            </p>
+            <h1>Turn one computer into a <span class="grad">shared listening room.</span></h1>
+            <p class="lead">
+              SyncUp is a local-first multiplayer music and DJ platform. Host on your own computer.
+              Friends join from their phones on the same Wi-Fi with a room code or QR, then queue
+              songs, vote, chat, and shape the sound together. No cloud, no external accounts, no
+              music uploads.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#quick-start">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m4 17 6-6-6-6M12 19h8" />
+                </svg>
+                Run it locally
+              </a>
+              <a class="btn btn-ghost" href="https://github.com/PixelPilotPrograms/syncup" target="_blank" rel="noopener">
+                View source on GitHub
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7M8 7h9v9" />
+                </svg>
+              </a>
+            </div>
+            <dl class="hero-stats">
+              <div>
+                <dt>113</dt>
+                <dd>automated checks passing</dd>
+              </div>
+              <div>
+                <dt>6</dt>
+                <dd>real-time effects on the host output</dd>
+              </div>
+              <div>
+                <dt>0</dt>
+                <dd>external services at runtime</dd>
+              </div>
+            </dl>
+          </div>
+
+          <figure class="hero-shot">
+            <div class="shot-frame">
+              <div class="shot-bar" aria-hidden="true">
+                <span class="dots"><i></i><i></i><i></i></span>
+                <span class="url-pill">localhost:3000</span>
+              </div>
+              <img
+                src="assets/screens/home.png"
+                width="1024"
+                height="659"
+                alt="SyncUp home screen in dark theme, showing Create a Room and Join a Room cards, library stats and the sidebar navigation."
+                fetchpriority="high"
+              />
+            </div>
+          </figure>
+        </div>
+      </section>
+
+      <div class="container">
+        <p class="pages-note">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M12 16v-4M12 8h.01" />
+          </svg>
+          <span>
+            <strong>This GitHub Pages site is a static overview.</strong> The SyncUp app needs its local
+            Node.js server, so it runs on your computer, not on this page. The
+            <a href="#quick-start">quick start</a> shows how.
+          </span>
+        </p>
+      </div>
+
+      <!-- How it works -->
+      <section class="section" id="how">
+        <div class="container">
+          <header class="section-head">
+            <p class="eyebrow">How it works</p>
+            <h2>One host. Everyone in the mix.</h2>
+            <p>
+              SyncUp is a small server and a web app that run from one folder on your computer.
+              Your friends use their own phones as controllers — no installs for them.
+            </p>
+          </header>
+          <ol class="steps">
+            <li class="card step">
+              <span class="step-num" aria-hidden="true">01</span>
+              <h3>Host on your computer</h3>
+              <p>
+                Run SyncUp on the machine connected to your speakers. It plays the music, serves
+                the app, and keeps every listener on the same playback state.
+              </p>
+            </li>
+            <li class="card step">
+              <span class="step-num" aria-hidden="true">02</span>
+              <h3>Create a room</h3>
+              <p>
+                Pick a name, theme, password and permissions. SyncUp gives you a room code, a QR
+                code and a link for your local network.
+              </p>
+            </li>
+            <li class="card step">
+              <span class="step-num" aria-hidden="true">03</span>
+              <h3>Friends join and take part</h3>
+              <p>
+                Friends open the link on the same Wi-Fi, add songs to the queue, vote, request
+                tracks, chat, react — and mix in the DJ Studio if you grant it.
+              </p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- Features -->
+      <section class="section" id="features">
+        <div class="container">
+          <header class="section-head">
+            <p class="eyebrow">Features</p>
+            <h2>Built for the room, not the cloud.</h2>
+            <p>
+              Everything below runs locally against your own SQLite database, your own music files
+              and your own audio hardware.
+            </p>
+          </header>
+
+          <div class="feature-grid">
+            <article class="card feature">
+              <span class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="2" />
+                  <path d="M16.24 7.76a6 6 0 0 1 0 8.49M7.76 16.24a6 6 0 0 1 0-8.49M19.07 4.93a10 10 0 0 1 0 14.14M4.93 19.07a10 10 0 0 1 0-14.14" />
+                </svg>
+              </span>
+              <h3>Synchronized listening room</h3>
+              <p>
+                The server owns playback state — track, position, play/pause, rate — and broadcasts
+                it with a server clock. Every screen follows the same state.
+              </p>
+            </article>
+
+            <article class="card feature">
+              <span class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" />
+                </svg>
+              </span>
+              <h3>Shared queue &amp; voting</h3>
+              <p>
+                Upvote songs to move them higher. The host can reorder, play now, shuffle, repeat,
+                or make every request wait for approval.
+              </p>
+            </article>
+
+            <article class="card feature">
+              <span class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                  <path d="m9 12 2 2 4-4" />
+                </svg>
+              </span>
+              <h3>Permissions &amp; party mode</h3>
+              <p>
+                Grant or revoke playback, queue, DJ, chat, soundboard and voting rights per person.
+                Party mode opens controls to everyone until you switch it off.
+              </p>
+            </article>
+
+            <article class="card feature feature-wide">
+              <span class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6" />
+                </svg>
+              </span>
+              <h3>DJ Studio on the real output</h3>
+              <p>
+                A 5-band equalizer and six effects — echo, convolution reverb, low-pass, high-pass,
+                distortion and chorus — built on Web Audio nodes that process the audio leaving the
+                host's speakers. Add a crossfader, a cue deck, master fades, a turntable-style speed
+                control, and a live waveform and spectrum from the actual output. No simulated
+                sliders.
+              </p>
+              <ul class="chips" aria-label="DJ Studio parts">
+                <li>5-band EQ</li>
+                <li>Echo</li>
+                <li>Reverb</li>
+                <li>Low / high-pass</li>
+                <li>Distortion</li>
+                <li>Chorus</li>
+                <li>Crossfader + cue deck</li>
+                <li>Live analyser</li>
+              </ul>
+            </article>
+
+            <article class="card feature">
+              <span class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2Z" />
+                </svg>
+              </span>
+              <h3>DJ Battles</h3>
+              <p>
+                Up to eight listeners take turns on the mixer. The server rotates the active turn
+                when each timer expires, so everyone sees whose turn it is.
+              </p>
+            </article>
+
+            <article class="card feature">
+              <span class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 18V5l12-2v13" />
+                  <circle cx="6" cy="18" r="3" />
+                  <circle cx="18" cy="16" r="3" />
+                </svg>
+              </span>
+              <h3>Local music library &amp; playlists</h3>
+              <p>
+                Import MP3, WAV, FLAC, AAC, OGG, Opus and WebM files from your device, or rescan a
+                local folder. Read tags and artwork, mark favorites, build playlists.
+              </p>
+            </article>
+
+            <article class="card feature">
+              <span class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                </svg>
+              </span>
+              <h3>Friends, chat &amp; history</h3>
+              <p>
+                Friend requests with live listening status, room chat, floating reactions, song
+                comments, host announcements, and a listening history stored on your device.
+              </p>
+            </article>
+
+            <article class="card feature">
+              <span class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 12h2M6 8v8M10 4v16M14 7v10M18 10v4M22 12h-2" />
+                </svg>
+              </span>
+              <h3>Soundboard &amp; presets</h3>
+              <p>
+                Eight synthesized effects — airhorn, applause, rimshot, laser, ding, drumroll, bass
+                drop and boo — plus saved presets for your EQ and effect rack.
+              </p>
+            </article>
+
+            <article class="card feature">
+              <span class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="4" width="20" height="5" rx="1" />
+                  <path d="M4 9v10a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V9M10 14h4" />
+                </svg>
+              </span>
+              <h3>Backup &amp; restore</h3>
+              <p>
+                Download one ZIP with the database and, optionally, your music and artwork. Restore
+                it on any SyncUp host. Everything stays on your hardware.
+              </p>
+            </article>
+          </div>
+
+          <div class="security-strip">
+            <span class="security-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="11" width="16" height="10" rx="2" />
+                <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+              </svg>
+            </span>
+            <div>
+              <strong>Local-first security.</strong>
+              <span>
+                Passcodes are salted and hashed with scrypt, session tokens are stored only as
+                hashes, and every REST and WebSocket action is checked on the server. Strict message
+                validation, upload limits and rate limits are built in. Details in
+                <a href="https://github.com/PixelPilotPrograms/syncup/blob/main/SECURITY.md" target="_blank" rel="noopener">SECURITY.md</a>.
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Screenshots -->
+      <section class="section" id="screens">
+        <div class="container">
+          <header class="section-head">
+            <p class="eyebrow">Screenshots</p>
+            <h2>A look inside the app.</h2>
+            <p>
+              Captured from the running production build in a desktop browser at 1024 × 659. Click
+              any image to enlarge it. Mobile layouts exist but were not screenshot-tested on
+              physical phones.
+            </p>
+          </header>
+
+          <div class="gallery">
+            <figure class="g-item">
+              <button class="shot" type="button" data-full="assets/screens/home.png" data-title="Home" data-caption="Create or join a room in one click, with quick stats and recently played tracks.">
+                <img src="assets/screens/home.png" width="1024" height="659" loading="lazy" alt="Home screen of SyncUp in dark theme with Create a Room and Join a Room cards." />
+                <span class="shot-hint" aria-hidden="true">Enlarge</span>
+              </button>
+              <figcaption><strong>Home.</strong> Create or join a room in one click, with quick stats and recently played tracks.</figcaption>
+            </figure>
+
+            <figure class="g-item">
+              <button class="shot" type="button" data-full="assets/screens/library.png" data-title="Music Library" data-caption="Import local files, favorite tracks, and keep a quick player on screen while browsing.">
+                <img src="assets/screens/library.png" width="1024" height="659" loading="lazy" alt="Music Library screen with album cards and a quick player bar showing a playing track." />
+                <span class="shot-hint" aria-hidden="true">Enlarge</span>
+              </button>
+              <figcaption><strong>Music Library.</strong> Import local files, favorite tracks, and keep a quick player on screen while browsing.</figcaption>
+            </figure>
+
+            <figure class="g-item">
+              <button class="shot" type="button" data-full="assets/screens/room.png" data-title="Listening Room" data-caption="Shared playback, queue, live reactions and the soundboard in one room screen.">
+                <img src="assets/screens/room.png" width="1024" height="659" loading="lazy" alt="Listening Room showing the current track, playback controls, live reactions and soundboard." />
+                <span class="shot-hint" aria-hidden="true">Enlarge</span>
+              </button>
+              <figcaption><strong>Listening Room.</strong> Shared playback, queue, live reactions and the soundboard in one room screen.</figcaption>
+            </figure>
+
+            <figure class="g-item">
+              <button class="shot" type="button" data-full="assets/screens/dj-studio.png" data-title="DJ Studio" data-caption="The waveform and spectrum come from a real analyser on the host's audio output.">
+                <img src="assets/screens/dj-studio.png" width="1024" height="659" loading="lazy" alt="DJ Studio screen with live waveform and spectrum, and Deck A playback controls." />
+                <span class="shot-hint" aria-hidden="true">Enlarge</span>
+              </button>
+              <figcaption><strong>DJ Studio.</strong> The waveform and spectrum come from a real analyser on the host's audio output.</figcaption>
+            </figure>
+
+            <figure class="g-item">
+              <button class="shot" type="button" data-full="assets/screens/invite.png" data-title="Invite friends" data-caption="Room code, QR code and local network link — friends on the same Wi-Fi can join right away.">
+                <img src="assets/screens/invite.png" width="1024" height="659" loading="lazy" alt="Invite dialog with a QR code, room code SYNCWG4 and a local network invite link." />
+                <span class="shot-hint" aria-hidden="true">Enlarge</span>
+              </button>
+              <figcaption><strong>Invite friends.</strong> Room code, QR code and local network link — friends on the same Wi-Fi can join right away.</figcaption>
+            </figure>
+
+            <figure class="g-item">
+              <button class="shot" type="button" data-full="assets/screens/light-theme.png" data-title="Light theme" data-caption="Dark is the default. Settings also includes a light theme and a reduce-motion option.">
+                <img src="assets/screens/light-theme.png" width="1024" height="659" loading="lazy" alt="Settings screen in the light theme with Dark and Light theme options." />
+                <span class="shot-hint" aria-hidden="true">Enlarge</span>
+              </button>
+              <figcaption><strong>Light theme.</strong> Dark is the default. Settings also includes a light theme and a reduce-motion option.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quick start -->
+      <section class="section" id="quick-start">
+        <div class="container quick-grid">
+          <div class="quick-copy">
+            <p class="eyebrow">Quick start</p>
+            <h2>Run it on your own network.</h2>
+            <p>
+              You need <strong>Node.js 24 or newer</strong> (SyncUp uses the built-in
+              <code>node:sqlite</code> module), npm, and a modern browser. Then:
+            </p>
+            <ol class="quick-list">
+              <li>Clone the public repository from GitHub and run the commands on the right.</li>
+              <li>Open <code>http://localhost:3000</code>. On first start SyncUp seeds five generated demo tracks.</li>
+              <li>Create a profile, create a room, and share the code or QR with friends on the same Wi-Fi.</li>
+              <li>Allow inbound TCP <code>3000</code> and UDP <code>41234</code> in your firewall for LAN discovery.</li>
+            </ol>
+            <p class="quick-links">
+              <a href="https://github.com/PixelPilotPrograms/syncup#readme" target="_blank" rel="noopener">Full README on GitHub</a>
+              <span aria-hidden="true">·</span>
+              <a href="https://github.com/PixelPilotPrograms/syncup#using-it-with-friends-on-your-wi-fi" target="_blank" rel="noopener">Using it with friends</a>
+              <span aria-hidden="true">·</span>
+              <a href="https://github.com/PixelPilotPrograms/syncup/blob/main/SECURITY.md" target="_blank" rel="noopener">Security notes</a>
+            </p>
+          </div>
+
+          <div class="code-card">
+            <div class="code-head">
+              <span class="code-title">
+                <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                Terminal
+              </span>
+              <button class="copy-btn" id="copy-btn" type="button" data-copy="git clone https://github.com/PixelPilotPrograms/syncup.git&#10;cd syncup&#10;npm install&#10;npm run build&#10;npm start&#10;# open http://localhost:3000">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="12" height="12" rx="2" />
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                </svg>
+                <span id="copy-label">Copy</span>
+              </button>
+            </div>
+            <pre><code><span class="c-cmd">git clone</span> https://github.com/PixelPilotPrograms/syncup.git
+<span class="c-cmd">cd</span> syncup
+<span class="c-cmd">npm install</span>
+<span class="c-cmd">npm run build</span>
+<span class="c-cmd">npm start</span>
+<span class="c-comment"># then open http://localhost:3000</span></code></pre>
+            <p class="code-foot">
+              For development: <code>npm run dev</code> starts the API on port 3001 and Vite on
+              port 5173. Tests: <code>npm run test:smoke</code>.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Honest limits -->
+      <section class="section" id="notes">
+        <div class="container">
+          <header class="section-head">
+            <p class="eyebrow">Honest limits</p>
+            <h2>What SyncUp is — and is not.</h2>
+            <p>These are real constraints of the design. They are listed here so nobody is surprised.</p>
+          </header>
+
+          <div class="notes-grid">
+            <article class="card note">
+              <h3>The host stays on</h3>
+              <p>
+                The host computer is both server and speaker. If it sleeps, loses Wi-Fi, or the
+                SyncUp tab closes, the room stops and the music goes quiet.
+              </p>
+            </article>
+            <article class="card note">
+              <h3>Guests control, the host plays</h3>
+              <p>
+                Audio is not streamed to guests. Everyone sees synced state and can control the
+                queue and mixer, but sound comes out of the host's speakers or headphones.
+              </p>
+            </article>
+            <article class="card note">
+              <h3>LAN only, plain HTTP</h3>
+              <p>
+                SyncUp is made for trusted home Wi-Fi. There is no TLS, no remote access and no
+                cloud relay. Do not expose it to the internet.
+              </p>
+            </article>
+            <article class="card note">
+              <h3>Close sync, not sample-locked</h3>
+              <p>
+                Playback sync uses timestamps and a server clock, with drift correction from the
+                host. Wi-Fi jitter and busy devices can cause small differences.
+              </p>
+            </article>
+            <article class="card note">
+              <h3>Not hosted on this page</h3>
+              <p>
+                GitHub Pages only serves this static overview. The live app, rooms, audio playback
+                and DJ effects all run from the repository on your own device.
+              </p>
+            </article>
+          </div>
+
+          <p class="stack-line">
+            <span class="stack-label">Built with</span>
+            <span class="stack-pills">
+              <span>React</span><span>TypeScript</span><span>Vite</span><span>Tailwind CSS</span>
+              <span>Node.js</span><span>Express</span><span>WebSockets</span>
+              <span>SQLite (node:sqlite)</span><span>Web Audio API</span>
+            </span>
+            <span class="stack-note">No external services at runtime. Fonts, icons and demo tracks are local.</span>
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="#top" aria-label="SyncUp, back to top">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 64 64" width="28" height="28">
+                <rect width="64" height="64" rx="18" fill="none" />
+                <g fill="url(#brand-g)">
+                  <rect x="15" y="25" width="5" height="14" rx="2.5" />
+                  <rect x="24" y="16" width="5" height="32" rx="2.5" />
+                  <rect x="33" y="21" width="5" height="22" rx="2.5" />
+                  <rect x="42" y="13" width="5" height="38" rx="2.5" />
+                </g>
+              </svg>
+            </span>
+            <span class="brand-name">Sync<span class="brand-accent">Up</span></span>
+          </a>
+          <p>A private listening room and DJ studio for your own Wi-Fi. Local-first by design.</p>
+        </div>
+        <nav class="footer-links" aria-label="Project links">
+          <h2>Project</h2>
+          <a href="https://github.com/PixelPilotPrograms/syncup" target="_blank" rel="noopener">Source code</a>
+          <a href="https://github.com/PixelPilotPrograms/syncup/blob/main/README.md" target="_blank" rel="noopener">README</a>
+          <a href="https://github.com/PixelPilotPrograms/syncup/blob/main/SECURITY.md" target="_blank" rel="noopener">Security</a>
+          <a href="https://github.com/PixelPilotPrograms/syncup/blob/main/PROGRESS.md" target="_blank" rel="noopener">Build progress</a>
+          <a href="https://github.com/PixelPilotPrograms/syncup/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>
+        </nav>
+        <nav class="footer-links" aria-label="Page links">
+          <h2>This page</h2>
+          <a href="#how">How it works</a>
+          <a href="#features">Features</a>
+          <a href="#screens">Screenshots</a>
+          <a href="#quick-start">Quick start</a>
+          <a href="#notes">Honest limits</a>
+        </nav>
+      </div>
+      <div class="container footer-bottom">
+        <p>MIT © SyncUp contributors. This static overview is hosted on GitHub Pages.</p>
+        <p>The app itself runs on your own computer — see <a href="#quick-start">Quick start</a>.</p>
+      </div>
+    </footer>
+
+    <dialog id="lightbox" aria-label="Screenshot viewer">
+      <div class="lightbox-inner">
+        <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close image viewer">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6 6 18" />
+          </svg>
+        </button>
+        <img id="lightbox-img" src="" alt="" width="1024" height="659" />
+        <p class="lightbox-caption" id="lightbox-caption"></p>
+      </div>
+    </dialog>
+
+    <script src="script.js" defer></script>
+  </body>
+</html>

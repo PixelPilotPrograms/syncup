@@ -4,6 +4,8 @@ SyncUp turns one computer into a private listening room. The host plays music th
 
 Everything runs on your own device: React + TypeScript + Vite + Tailwind on the front end, Node.js + Express + WebSockets + SQLite on the back end, and the Web Audio API for playback and DJ processing. There are no cloud accounts, hosted databases, paid APIs, analytics, or external services. Bundled fonts and demo tracks are local, so the core app works with no internet connection.
 
+> **Project website:** <https://pixelpilotprograms.github.io/syncup/> — a static overview hosted on GitHub Pages (source in [`docs/`](docs/)). The app itself needs its local Node.js server, so it runs on your device as described below.
+
 > **Host stays on.** The host device is the server and the speaker. Keep this device awake and the SyncUp tab open while a room is live. Guests control the session over the LAN, but only the host plays audio. See [Limitations](#honest-limitations).
 
 ---
@@ -109,6 +111,7 @@ A hosted/cloud preview (including this chat's preview panel) is not on your home
 .
 ├── index.html
 ├── package.json / package-lock.json
+├── docs/                      # Static project website published to GitHub Pages
 ├── vite.config.ts, tsconfig.json, tsconfig.server.json, tailwind.config.js, postcss.config.js
 ├── shared/types.ts            # Types shared by client and server
 ├── scripts/smoke-test.mjs     # End-to-end API + two-client WebSocket smoke test
