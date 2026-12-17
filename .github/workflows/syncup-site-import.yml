@@ -1,0 +1,70 @@
+name: Import SyncUp website (temporary)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.bootstrap/site-trigger.txt'
+
+permissions:
+  contents: write
+
+jobs:
+  import-site:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Download and verify site archive
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 --retry-delay 2 -m 120 "https://tmpfiles.org/dl/1797532913.9255f5898d81f300/wsAMGm95MzZG/syncup-site-full.zip" -o /tmp/site.zip
+          echo "895ebf2213942ef7c6c26017df61dd01c89b5da9a7915427df371c2e9a1bb389  /tmp/site.zip" | sha256sum -c -
+          rm -rf docs
+          mkdir -p docs
+          unzip -q -o /tmp/site.zip -d docs
+          find docs -type f | sort
+
+      - name: Link the website from README
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('README.md')
+          s = p.read_text(encoding='utf-8')
+          changed = False
+          anchor = '> **Host stays on.**'
+          note = ('> **Project website:** <https://pixelpilotprograms.github.io/syncup/> — a static overview '
+                  'hosted on GitHub Pages (source in [`docs/`](docs/)). The app itself needs its local Node.js '
+                  'server, so it runs on your device as described below.\n\n')
+          if 'pixelpilotprograms.github.io/syncup' not in s and anchor in s:
+              s = s.replace(anchor, note + anchor, 1)
+              changed = True
+          tree_anchor = '├── package.json / package-lock.json\n'
+          tree_line = '├── docs/                      # Static project website published to GitHub Pages\n'
+          if 'docs/                      #' not in s and tree_anchor in s:
+              s = s.replace(tree_anchor, tree_anchor + tree_line, 1)
+              changed = True
+          if changed:
+              p.write_text(s, encoding='utf-8')
+              print('README.md updated')
+          else:
+              print('README.md already up to date')
+          PY
+          grep -n "Project website" README.md || true
+
+      - name: Commit site files
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs README.md
+          if git diff --cached --quiet; then
+            echo "Nothing to commit"
+            exit 0
+          fi
+          git commit -m "Add SyncUp project website (docs) for GitHub Pages"
+          git push origin HEAD:main
